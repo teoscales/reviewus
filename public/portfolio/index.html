@@ -12,6 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233247ff'/%3E%3Ccircle cx='23' cy='22' r='3.2' fill='%23ff5d3a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="/portfolio/i18n.js"></script>
 <style>
 /* VOICE: a small studio's own site, calm and sure of itself; the work does the talking
    IDEA: an edit timeline: projects read like credits, motion is cut on the beat, never decorative
@@ -44,23 +45,9 @@ nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}nav ul a:ho
 .btn.coral{background:var(--coral);color:#160804}
 .btn .ar{transition:transform .25s var(--ease)}.btn:hover .ar{transform:translateX(3px)}
 /* hero */
-.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:110px;max-width:1340px;margin:0 auto}
 .kicker{font-size:15px;color:var(--mute);margin:0 0 22px}
 .kicker b{color:var(--ink);font-weight:500}
-.hero h1{font-size:clamp(46px,7.2vw,100px)}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
-.hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards}
-@keyframes up{to{transform:none}}
-.hero .lede{margin:28px 0 36px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.stage{position:relative;height:min(76vh,660px);perspective:1400px}
-.fan{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
-.phone{position:absolute;top:50%;left:50%;width:min(15vw,230px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 40px 70px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.07)}
-.phone video,.phone img{width:100%;height:100%;object-fit:cover}
-.phone:nth-child(1){transform:translate(-128%,-47%) rotate(-8deg) translateZ(-60px)}
-.phone:nth-child(2){transform:translate(-50%,-53%) translateZ(60px);z-index:2;width:min(17.5vw,272px)}
-.phone:nth-child(3){transform:translate(28%,-45%) rotate(7deg) translateZ(-40px)}
-.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:13px;color:var(--mute)}
 /* credits strip */
 .strip{border-block:1px solid var(--line);padding:22px max(5vw,18px)}
 .strip .wrap{display:flex;gap:12px 40px;flex-wrap:wrap;align-items:baseline;font-size:15px;color:var(--mute)}
@@ -194,105 +181,189 @@ footer .bot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wra
 .rv.in{opacity:1;transform:none;filter:none}
 .mem.rv,.person.rv{filter:none}
 .mask{display:block;overflow:hidden;padding-bottom:.08em}.mask>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}.in .mask>span{transform:none}
-.phone video{opacity:0;transition:opacity .8s var(--ease)}.phone video.ready{opacity:1}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}.stage{height:560px}.phone{width:190px}.phone:nth-child(2){width:220px}
+@media(max-width:980px){
  .team{grid-template-columns:minmax(0,1fr);max-width:560px}
  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step::before{right:0}.case{grid-template-columns:minmax(0,1fr)}.case .txt{position:static}.case:nth-of-type(even) .media{order:0}
  .contact{grid-template-columns:minmax(0,1fr)}nav ul{display:none}.head{grid-template-columns:minmax(0,1fr)}.head .lede{justify-self:start}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
-@media(max-width:600px){body{font-size:16px}.stage{height:430px}.phone{width:136px;border-radius:14px}.phone:nth-child(2){width:164px}
+@media(max-width:600px){body{font-size:16px}
  .steps{grid-template-columns:minmax(0,1fr)}.media{grid-template-columns:repeat(2,minmax(0,1fr))}.media>*{grid-column:span 1}.media .s6,.media .v169{grid-column:span 2}
  nav .btn{min-height:44px;padding:0 14px;font-size:14px}.lbl{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.mask>span,.skills li,.shot img{transform:none!important;opacity:1!important}.shot{clip-path:none!important}.panel{transition:none!important}.phone video{opacity:1}.hero h1 .w>span{transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}.mask>span,.skills li,.shot img{transform:none!important;opacity:1!important}.shot{clip-path:none!important}.panel{transition:none!important}.hero h1 .w>span{transform:none}html{scroll-behavior:auto}}
+/* ====== HERO: motion graphic ====================================== */
+#top{position:relative;overflow:clip;padding:0;isolation:isolate}
+.fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip}
+.fx canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;mix-blend-mode:screen;transition:opacity 1.6s var(--ease)}
+.fx canvas.on{opacity:1}
+.bloom{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.bloom.b1{width:62vw;height:62vw;max-width:880px;max-height:880px;left:-6vw;top:-14vh;background:radial-gradient(circle,rgba(50,71,255,.68),transparent 66%);animation:drift1 38s var(--ease) infinite alternate}
+.bloom.b2{width:52vw;height:52vw;max-width:760px;max-height:760px;right:-4vw;bottom:-14vh;background:radial-gradient(circle,rgba(255,93,58,.46),transparent 66%);animation:drift2 46s var(--ease) infinite alternate}
+.bloom.b3{width:40vw;height:40vw;max-width:560px;max-height:560px;left:34%;top:22%;background:radial-gradient(circle,rgba(22,194,163,.24),transparent 68%);animation:drift3 52s var(--ease) infinite alternate}
+@keyframes drift1{to{transform:translate3d(11vw,9vh,0) scale(1.16)}}
+@keyframes drift2{to{transform:translate3d(-10vw,-8vh,0) scale(1.13)}}
+@keyframes drift3{to{transform:translate3d(-7vw,6vh,0) scale(1.22)}}
+.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;background:radial-gradient(58% 42% at 50% 47%,rgba(11,12,18,.74) 0,rgba(11,12,18,.46) 55%,transparent 78%),linear-gradient(to bottom,rgba(11,12,18,.62) 0,transparent 20%,transparent 62%,var(--bg) 100%)}
+.hero{position:relative;z-index:2;min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;gap:0;grid-template-columns:minmax(0,1fr);padding:clamp(120px,15vh,170px) max(5vw,18px) clamp(90px,13vh,130px);max-width:1180px;margin:0 auto}
+.hero .kicker{margin:0 0 26px;display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 11px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.hero .kicker i{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(255,93,58,.55);animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,93,58,0)}100%{box-shadow:0 0 0 0 rgba(255,93,58,0)}}
+.hero h1{font-size:clamp(42px,8.6vw,124px);line-height:.94;letter-spacing:-.04em;max-width:15ch}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero h1 .w>span{display:inline-block;transform:translateY(106%);animation:up 1s var(--ease) forwards}
+@keyframes up{to{transform:none}}
+.hero h1 em{font-style:normal;position:relative;color:var(--coral)}
+.hero h1 em::after{content:"";position:absolute;left:.02em;right:.02em;bottom:.12em;height:.06em;border-radius:99px;background:currentColor;opacity:.42;transform:scaleX(0);transform-origin:0 50%;animation:draw 1s var(--ease) 1.15s forwards}
+@keyframes draw{to{transform:none}}
+.hero .lede{margin:30px auto 0;text-align:center;font-size:clamp(17px,1.45vw,20px);color:var(--soft);max-width:60ch}
+.hero .cta{margin-top:40px;justify-content:center}
+.scroll{margin-top:clamp(44px,7vh,76px);display:inline-flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.scroll s{width:1px;height:52px;background:linear-gradient(to bottom,var(--line),transparent);position:relative;text-decoration:none;overflow:hidden}
+.scroll s::after{content:"";position:absolute;inset:0 0 auto;height:18px;background:linear-gradient(to bottom,var(--coral),transparent);animation:fall 2.4s var(--ease) infinite}
+@keyframes fall{0%{transform:translateY(-20px);opacity:0}25%{opacity:1}100%{transform:translateY(52px);opacity:0}}
+/* ====== CLIENT LOGOS ============================================== */
+.clients{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(to bottom,rgba(255,255,255,.018),transparent);padding:clamp(26px,3.4vw,40px) max(5vw,18px)}
+.clients .wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2vw,24px)}
+.clabel{margin:0;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute);text-align:center}
+.clogos{display:flex;align-items:center;justify-content:center;gap:clamp(26px,5vw,66px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.clogos a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--soft);opacity:.82;filter:grayscale(.15);transition:opacity .3s var(--ease),filter .3s var(--ease),transform .3s var(--ease)}
+.clogos a:hover,.clogos a:focus-visible{opacity:1;filter:none;transform:translateY(-3px)}
+.clogos img{height:58px;width:auto;object-fit:contain}
+.clogos img.sq{height:46px;border-radius:11px}
+.clogos .wm{font-weight:600;font-size:18px;letter-spacing:-.015em;white-space:nowrap}
+@media(max-width:600px){.clogos{gap:24px}.clogos img{height:44px}.clogos img.sq{height:36px}.clogos .wm{font-size:15px}}
+/* ====== MORE ABOUT US ============================================= */
+.moreAbout{margin-top:clamp(38px,5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,3vw,34px);flex-wrap:wrap;padding:clamp(22px,3vw,34px) clamp(22px,3.5vw,40px);border-radius:18px;border:1px solid var(--line);background:linear-gradient(115deg,rgba(50,71,255,.16),rgba(255,93,58,.10) 62%,rgba(255,255,255,.02) 100%)}
+.moreAbout h3{font-size:clamp(22px,2.5vw,32px)}
+.moreAbout p{margin:10px 0 0;color:var(--soft);max-width:54ch;font-size:16.5px}
+.moreAbout .btn{flex:0 0 auto}
+@media(max-width:600px){.moreAbout{padding:22px;border-radius:16px}.moreAbout .btn{width:100%;justify-content:center}}
+/* ====== LANGUAGE SWITCHER ========================================= */
+.lang{position:relative;flex:0 0 auto}
+.langBtn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 11px 0 12px;border:0;border-radius:10px;cursor:pointer;color:var(--soft);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font:600 14px "Inter Tight",system-ui,sans-serif;letter-spacing:.02em;transition:color .2s,box-shadow .2s,background .2s}
+.langBtn:hover{color:var(--ink);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.langBtn .globe{width:17px;height:17px;flex:none;opacity:.85}
+.langBtn .chev{width:14px;height:14px;flex:none;opacity:.6;transition:transform .25s var(--ease)}
+.lang.open .langBtn{color:var(--ink);background:rgba(255,255,255,.08)}
+.lang.open .langBtn .chev{transform:rotate(180deg)}
+.langMenu{position:absolute;top:calc(100% + 10px);right:0;min-width:208px;padding:7px;border-radius:14px;background:rgba(16,18,25,.92);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 26px 60px -24px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.1);display:grid;gap:2px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:100% 0;transition:opacity .24s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.lang.open .langMenu{opacity:1;visibility:visible;transform:none;transition:opacity .22s var(--ease),transform .32s var(--ease),visibility 0s}
+.langMenu button{display:flex;align-items:center;gap:11px;width:100%;padding:9px 10px;border:0;border-radius:9px;background:transparent;color:var(--soft);cursor:pointer;font:500 15px "Inter Tight",system-ui,sans-serif;text-align:left;transition:background .18s,color .18s}
+.langMenu button:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+.langMenu .code{font-size:11px;font-weight:700;letter-spacing:.09em;padding:3px 6px;border-radius:5px;background:rgba(255,255,255,.07);color:var(--mute);min-width:32px;text-align:center;transition:background .18s,color .18s}
+.langMenu .name{flex:1}
+.langMenu .tick{width:16px;height:16px;opacity:0;color:var(--coral);transform:scale(.6);transition:opacity .2s var(--ease),transform .25s var(--ease)}
+.langMenu button[aria-selected="true"]{color:var(--ink)}
+.langMenu button[aria-selected="true"] .code{background:rgba(255,93,58,.16);color:var(--coral)}
+.langMenu button[aria-selected="true"] .tick{opacity:1;transform:none}
+body{transition:opacity .22s var(--ease)}
+html.swapping body{opacity:.4}
+@media(max-width:600px){.langBtn{padding:0 9px;min-height:40px}.langBtn .globe{width:16px;height:16px}.langMenu{min-width:190px}
+ .hero .kicker{align-items:flex-start;font-size:13.5px;padding:8px 13px 8px 10px}.hero .kicker i{margin-top:6px;flex:none}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
 
 <nav id="nav">
-  <a class="logo" href="#top" aria-label="ReviewUs home">reviewus<i></i></a>
-  <ul><li><a href="#team">Team</a></li><li><a href="#aboutus" data-open>About us</a></li><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li></ul>
-  <a class="btn coral" href="#contact">Start a project</a>
+  <a class="logo" href="#top" aria-label="ReviewUs">reviewus<i></i></a>
+  <ul>
+    <li><a href="#team" data-i18n="nav.team">Team</a></li>
+    <li><a href="#aboutus" data-open data-i18n="nav.about">About us</a></li>
+    <li><a href="#work" data-i18n="nav.work">Work</a></li>
+    <li><a href="#process" data-i18n="nav.process">Process</a></li>
+  </ul>
+  <div class="lang" id="lang">
+    <button class="langBtn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="aria-label:lang.label">
+      <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+      <span id="langCur">EN</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="langMenu" id="langMenu" role="listbox" data-i18n-attr="aria-label:lang.label"></div>
+  </div>
+  <a class="btn coral" href="#contact" data-i18n="nav.cta">Start a project</a>
 </nav>
 
-<header class="band" id="top" style="padding-top:0;padding-bottom:48px">
+<header id="top">
+  <div class="fx" aria-hidden="true">
+    <span class="bloom b1"></span><span class="bloom b2"></span><span class="bloom b3"></span>
+    <canvas id="fxc"></canvas>
+    <span class="grain"></span><span class="vig"></span>
+  </div>
   <div class="hero">
-    <div>
-      <p class="kicker rv in"><b>Teo, Michael &amp; PKB</b>, marketing, sales and engineering</p>
-      <h1 id="h1">We find the market, close the deal, and build the tech.</h1>
-      <p class="lede rv" style="--d:.5s">Teo plans the marketing and makes the ads. Michael turns the leads into signed clients. PKB builds the product and keeps it secure. One team, one conversation, no handoffs between agencies.</p>
-      <div class="cta rv" style="--d:.65s"><a class="btn" href="#work">See the work <span class="ar">→</span></a><a class="btn alt" href="#team">Meet the team</a></div>
+    <p class="kicker rv in"><i></i><span data-i18n="hero.kicker">Teo, Michael &amp; PKB — marketing, sales and engineering</span></p>
+    <h1 id="h1" data-i18n-html="hero.h1">Do what you think is <em>good.</em></h1>
+    <p class="lede rv" style="--d:.55s" data-i18n="hero.lede">That is the whole rule we work by. We take on projects we believe in, build them like they are ours, and tell you straight when something is not worth your money.</p>
+    <div class="cta rv" style="--d:.7s">
+      <a class="btn" href="#work"><span data-i18n="hero.cta1">See the work</span> <span class="ar">&#8594;</span></a>
+      <a class="btn alt" href="#team" data-i18n="hero.cta2">Meet the team</a>
     </div>
-    <div class="stage" id="stage">
-      <div class="fan" id="fan">
-        <div class="phone"><img src="/portfolio/assets/ctx-story.webp" alt="ClashTX waitlist story"></div>
-        <div class="phone"><video src="/portfolio/assets/meta-learning.mp4" poster="/portfolio/assets/meta-learning.jpg" muted loop playsinline autoplay></video></div>
-        <div class="phone"><video src="/portfolio/assets/clashtx-waitlist.mp4" poster="/portfolio/assets/clashtx-waitlist.jpg" muted loop playsinline autoplay></video></div>
-      </div>
-      <p class="cap">Recent ads for ClashTX and our Meta ads series</p>
-    </div>
+    <div class="scroll rv" style="--d:.9s"><span data-i18n="hero.scroll">Scroll</span><s></s></div>
   </div>
 </header>
 
-<div class="strip"><div class="wrap">
-  <span>Recent work</span><b>Eshop Poradce</b><b>ClashTX</b><b>Meta ads short form series</b><span style="margin-left:auto">Meta · Instagram · X · TikTok</span>
-</div></div>
+<section class="clients" aria-labelledby="clientsLbl">
+  <div class="wrap">
+    <p class="clabel" id="clientsLbl" data-i18n="clients.label">Companies we have worked with</p>
+    <ul class="clogos">
+      <li><a href="https://shop.reckonasbavi.cz/" target="_blank" rel="noopener noreferrer"><img src="/portfolio/assets/clients/recko-nas-bavi.png" alt="&#344;ecko n&aacute;s bav&iacute;" loading="lazy"></a></li>
+      <li><a href="https://www.hell-fight.cz/" target="_blank" rel="noopener noreferrer"><img src="/portfolio/assets/clients/hellfight.png" alt="HellFight" loading="lazy"></a></li>
+      <li><a href="https://qqq.clashtx.win/" target="_blank" rel="noopener noreferrer"><img src="/portfolio/assets/clients/clashtx.png" alt="ClashTX" loading="lazy"></a></li>
+      <li><a href="https://www.eshop-poradce.eu/" target="_blank" rel="noopener noreferrer"><img class="sq" src="/portfolio/assets/clients/eshop-poradce.png" alt="E-shop poradce" loading="lazy"><span class="wm">E-shop poradce</span></a></li>
+    </ul>
+  </div>
+</section>
 
 <section class="band" id="team">
   <div class="wrap">
-    <div class="head rv"><span class="lbl2">The team</span><h2><span class="mask"><span>Three people, three jobs.</span></span></h2><p class="lede">Each of us owns one part of the work, from first research to a closed deal, so nothing gets lost in between.</p></div>
+    <div class="head rv"><span class="lbl2" data-i18n="team.label">The team</span><h2><span class="mask"><span data-i18n="team.h2">Three people, three jobs.</span></span></h2><p class="lede" data-i18n="team.lede">Each of us owns one part of the work, from first research to a closed deal, so nothing gets lost in between.</p></div>
     <div class="team" id="teamGrid"></div>
+    <aside class="moreAbout rv">
+      <div>
+        <h3 data-i18n="team.moreH">Want the longer version?</h3>
+        <p data-i18n="team.moreP">Photos from our desks, how each of us got here and what we actually do every day.</p>
+      </div>
+      <a class="btn coral" href="#aboutus" data-open><span data-i18n="team.moreBtn">See more about us</span> <span class="ar">&#8594;</span></a>
+    </aside>
   </div>
 </section>
 
 <section class="band" id="work">
   <div class="wrap">
-    <div class="head rv"><span class="lbl2">Selected work</span><h2><span class="mask"><span>Ads we planned, made and shipped.</span></span></h2><p class="lede">Creative for Meta, Instagram and X. Videos play as you scroll; use the speaker button for sound.</p></div>
+    <div class="head rv"><span class="lbl2" data-i18n="work.label">Selected work</span><h2><span class="mask"><span data-i18n="work.h2">Ads we planned, made and shipped.</span></span></h2><p class="lede" data-i18n="work.lede">Creative for Meta, Instagram and X. Videos play as you scroll; use the speaker button for sound.</p></div>
 
     <article class="case">
       <div class="txt rv">
-        <span class="client">Eshop Poradce, AI shopping assistant</span>
-        <h3>Launching an AI sales assistant for eshops</h3>
-        <p>The product is a chatbot that answers shoppers in their own words and recommends items from the store's catalogue. We built the whole campaign around one line: a salesperson who knows your entire range. Then we made the explainer, a GDPR video to win trust, and the product visuals to prove it.</p>
-        <dl class="meta"><dt>Market</dt><dd>Czech eshops on Shoptet</dd><dt>We did</dt><dd>Positioning, ad scripts, motion video, product visuals, landing page</dd><dt>Formats</dt><dd>16:9 video, mobile screens, web</dd></dl>
+        <span class="client" data-i18n="c1.client">Eshop Poradce, AI shopping assistant</span>
+        <h3 data-i18n="c1.h3">Launching an AI sales assistant for eshops</h3>
+        <p data-i18n="c1.p">The product is a chatbot that answers shoppers in their own words and recommends items from the store's catalogue. We built the whole campaign around one line: a salesperson who knows your entire range. Then we made the explainer, a GDPR video to win trust, and the product visuals to prove it.</p>
+        <dl class="meta"><dt data-i18n="c1.dt1">Market</dt><dd data-i18n="c1.dd1">Czech eshops on Shoptet</dd><dt data-i18n="c1.dt2">We did</dt><dd data-i18n="c1.dd2">Positioning, ad scripts, motion video, product visuals, landing page</dd><dt data-i18n="c1.dt3">Formats</dt><dd data-i18n="c1.dd3">16:9 video, mobile screens, web</dd></dl>
       </div>
       <div class="media rv" style="--d:.15s">
-        <div class="tile v169 s6"><span class="lbl">Explainer ad</span><video data-src="/portfolio/assets/chatbot-explainer.mp4" poster="/portfolio/assets/chatbot-explainer.jpg" muted loop playsinline></video><button class="snd" aria-label="Toggle sound"></button></div>
-        <div class="tile v169 s3"><span class="lbl">GDPR trust ad</span><video data-src="/portfolio/assets/chatbot-gdpr.mp4" poster="/portfolio/assets/chatbot-gdpr.jpg" muted loop playsinline></video><button class="snd" aria-label="Toggle sound"></button></div>
-        <div class="tile v169 s3"><span class="lbl">Landing page</span><img src="/portfolio/assets/eshop-hero.webp" alt="Eshop Poradce landing page" loading="lazy" style="object-position:top"></div>
-        <div class="tile v916 s2"><span class="lbl">Product advice</span><img src="/portfolio/assets/chat-1.webp" alt="Chat recommending products on mobile" loading="lazy"></div>
-        <div class="tile v916 s2"><span class="lbl">Gift tip</span><img src="/portfolio/assets/chat-2.webp" alt="Chat suggesting a gift on mobile" loading="lazy"></div>
-        <div class="tile v916 s2"><span class="lbl">Mobile site</span><img src="/portfolio/assets/eshop-mobile.webp" alt="Landing page on mobile" loading="lazy"></div>
+        <div class="tile v169 s6"><span class="lbl" data-i18n="c1.t1">Explainer ad</span><video data-src="/portfolio/assets/chatbot-explainer.mp4" poster="/portfolio/assets/chatbot-explainer.jpg" muted loop playsinline></video><button class="snd" data-i18n-attr="aria-label:a11y.sound"></button></div>
+        <div class="tile v169 s3"><span class="lbl" data-i18n="c1.t2">GDPR trust ad</span><video data-src="/portfolio/assets/chatbot-gdpr.mp4" poster="/portfolio/assets/chatbot-gdpr.jpg" muted loop playsinline></video><button class="snd" data-i18n-attr="aria-label:a11y.sound"></button></div>
+        <div class="tile v169 s3"><span class="lbl" data-i18n="c1.t3">Landing page</span><img src="/portfolio/assets/eshop-hero.webp" alt="Eshop Poradce landing page" loading="lazy" style="object-position:top"></div>
+        <div class="tile v916 s2"><span class="lbl" data-i18n="c1.t4">Product advice</span><img src="/portfolio/assets/chat-1.webp" alt="Chat recommending products on mobile" loading="lazy"></div>
+        <div class="tile v916 s2"><span class="lbl" data-i18n="c1.t5">Gift tip</span><img src="/portfolio/assets/chat-2.webp" alt="Chat suggesting a gift on mobile" loading="lazy"></div>
+        <div class="tile v916 s2"><span class="lbl" data-i18n="c1.t6">Mobile site</span><img src="/portfolio/assets/eshop-mobile.webp" alt="Landing page on mobile" loading="lazy"></div>
       </div>
     </article>
 
     <article class="case">
       <div class="txt rv">
-        <span class="client">ClashTX, Solana jackpot game</span>
-        <h3>Building a waitlist before launch day</h3>
-        <p>An onchain jackpot game with mechanics most people haven't seen before. Each creative explains one idea at a glance: how the price curve moves, how the pot is split, and why your keys stay yours. Every format shares one visual system, so the brand is recognisable from the first post.</p>
-        <dl class="meta"><dt>Goal</dt><dd>Waitlist signups before launch</dd><dt>We did</dt><dd>Funnel plan, hooks, promo video, jackpot animation, feed and story series</dd><dt>Formats</dt><dd>9:16, 4:5, 16:9, X post</dd></dl>
+        <span class="client" data-i18n="c2.client">ClashTX, Solana jackpot game</span>
+        <h3 data-i18n="c2.h3">Building a waitlist before launch day</h3>
+        <p data-i18n="c2.p">An onchain jackpot game with mechanics most people haven't seen before. Each creative explains one idea at a glance: how the price curve moves, how the pot is split, and why your keys stay yours. Every format shares one visual system, so the brand is recognisable from the first post.</p>
+        <dl class="meta"><dt data-i18n="c2.dt1">Goal</dt><dd data-i18n="c2.dd1">Waitlist signups before launch</dd><dt data-i18n="c2.dt2">We did</dt><dd data-i18n="c2.dd2">Funnel plan, hooks, promo video, jackpot animation, feed and story series</dd><dt data-i18n="c2.dt3">Formats</dt><dd data-i18n="c2.dd3">9:16, 4:5, 16:9, X post</dd></dl>
       </div>
       <div class="media rv" style="--d:.15s">
-        <div class="tile v169 s6"><span class="lbl">Jackpot loop</span><video data-src="/portfolio/assets/clashtx-jackpot.mp4" poster="/portfolio/assets/clashtx-jackpot.jpg" muted loop playsinline></video><button class="snd" aria-label="Toggle sound"></button></div>
-        <div class="tile v916 s3"><span class="lbl">Waitlist promo</span><video data-src="/portfolio/assets/clashtx-waitlist.mp4" poster="/portfolio/assets/clashtx-waitlist.jpg" muted loop playsinline></video><button class="snd" aria-label="Toggle sound"></button></div>
-        <div class="tile v916 s3"><span class="lbl">Story</span><img src="/portfolio/assets/ctx-story.webp" alt="Join the waitlist story" loading="lazy"></div>
-        <div class="tile v45 s3"><span class="lbl">Feed post 1</span><img src="/portfolio/assets/ctx-post1.webp" alt="Win the jackpot post" loading="lazy"></div>
-        <div class="tile v45 s3"><span class="lbl">Feed post 2</span><img src="/portfolio/assets/ctx-post2.webp" alt="70 percent of the pot post" loading="lazy"></div>
-        <div class="tile v45 s3"><span class="lbl">Feed post 3</span><img src="/portfolio/assets/ctx-post3.webp" alt="Which buy wins post" loading="lazy"></div>
-        <div class="tile v45 s3"><span class="lbl">Feed post 4</span><img src="/portfolio/assets/ctx-post4.webp" alt="Keys stay yours post" loading="lazy"></div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="txt rv">
-        <span class="client">Meta ads series, short form</span>
-        <h3>Ads lessons in under 20 seconds</h3>
-        <p>Short videos that turn real ad account problems into one clear lesson each. This one explains why editing a live ad every day keeps resetting Meta's learning phase. Kinetic type and sound design, no talking head.</p>
-        <dl class="meta"><dt>Channel</dt><dd>Reels, Shorts, TikTok</dd><dt>We did</dt><dd>Topic research, script, kinetic type, sound</dd><dt>Length</dt><dd>17 seconds</dd></dl>
-      </div>
-      <div class="media rv solo" style="--d:.15s">
-        <div class="tile v916"><span class="lbl">Learning phase short</span><video data-src="/portfolio/assets/meta-learning.mp4" poster="/portfolio/assets/meta-learning.jpg" muted loop playsinline></video><button class="snd" aria-label="Toggle sound"></button></div>
+        <div class="tile v169 s6"><span class="lbl" data-i18n="c2.t1">Jackpot loop</span><video data-src="/portfolio/assets/clashtx-jackpot.mp4" poster="/portfolio/assets/clashtx-jackpot.jpg" muted loop playsinline></video><button class="snd" data-i18n-attr="aria-label:a11y.sound"></button></div>
+        <div class="tile v916 s3"><span class="lbl" data-i18n="c2.t2">Waitlist promo</span><video data-src="/portfolio/assets/clashtx-waitlist.mp4" poster="/portfolio/assets/clashtx-waitlist.jpg" muted loop playsinline></video><button class="snd" data-i18n-attr="aria-label:a11y.sound"></button></div>
+        <div class="tile v916 s3"><span class="lbl" data-i18n="c2.t3">Story</span><img src="/portfolio/assets/ctx-story.webp" alt="Join the waitlist story" loading="lazy"></div>
+        <div class="tile v45 s3"><span class="lbl" data-i18n="c2.t4">Feed post 1</span><img src="/portfolio/assets/ctx-post1.webp" alt="Win the jackpot post" loading="lazy"></div>
+        <div class="tile v45 s3"><span class="lbl" data-i18n="c2.t5">Feed post 2</span><img src="/portfolio/assets/ctx-post2.webp" alt="70 percent of the pot post" loading="lazy"></div>
+        <div class="tile v45 s3"><span class="lbl" data-i18n="c2.t6">Feed post 3</span><img src="/portfolio/assets/ctx-post3.webp" alt="Which buy wins post" loading="lazy"></div>
+        <div class="tile v45 s3"><span class="lbl" data-i18n="c2.t7">Feed post 4</span><img src="/portfolio/assets/ctx-post4.webp" alt="Keys stay yours post" loading="lazy"></div>
       </div>
     </article>
   </div>
@@ -300,7 +371,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section class="band" id="process">
   <div class="wrap">
-    <div class="head rv"><span class="lbl2">Process</span><h2><span class="mask"><span>How a project runs.</span></span></h2><p class="lede">The same three people from the first call to the last report.</p></div>
+    <div class="head rv"><span class="lbl2" data-i18n="process.label">Process</span><h2><span class="mask"><span data-i18n="process.h2">How a project runs.</span></span></h2><p class="lede" data-i18n="process.lede">The same three people from the first call to the last report.</p></div>
     <ol class="steps" id="steps"></ol>
   </div>
 </section>
@@ -308,16 +379,16 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <section class="band" id="contact" style="padding-top:0">
   <div class="wrap contact rv">
     <div>
-      <h2>Have something to launch?</h2>
-      <p class="lede">Tell us what you sell and where you want it in 90 days. We reply within one working day.</p>
+      <h2 data-i18n="contact.h2">Have something to launch?</h2>
+      <p class="lede" data-i18n="contact.lede">Tell us what you sell and where you want it in 90 days. We reply within one working day.</p>
       <a class="mail" id="mailLink" href="mailto:hello@reviewus.space">hello@reviewus.space</a>
     </div>
     <form id="form">
-      <label>Name<input id="f-name" required autocomplete="name"></label>
-      <label>Email<input id="f-mail" type="email" required autocomplete="email"></label>
-      <label>What do you need?<select id="f-need"><option>Marketing strategy &amp; Meta ads</option><option>Sales &amp; closing</option><option>Development &amp; security</option><option>All of it</option></select></label>
-      <label>Project details<textarea id="f-msg"></textarea></label>
-      <button class="btn coral" type="submit" style="justify-self:start">Send message <span class="ar">→</span></button>
+      <label><span data-i18n="form.name">Name</span><input id="f-name" required autocomplete="name"></label>
+      <label><span data-i18n="form.mail">Email</span><input id="f-mail" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="form.need">What do you need?</span><select id="f-need"></select></label>
+      <label><span data-i18n="form.msg">Project details</span><textarea id="f-msg"></textarea></label>
+      <button class="btn coral" type="submit" style="justify-self:start"><span data-i18n="form.send">Send message</span> <span class="ar">&#8594;</span></button>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>
@@ -325,49 +396,58 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <footer>
   <div class="wrap">
-    <div><a class="logo" href="#top">reviewus<i></i></a><p style="margin:14px 0 0;max-width:34ch">Marketing, sales and engineering from one small team.</p></div>
-    <ul><li><a href="#team">Team</a></li><li><a href="#aboutus" data-open>About us</a></li><li><a href="#work">Work</a></li><li><a href="#process">Process</a></li></ul>
-    <ul><li><a href="#aboutus" data-open>About us</a></li><li><a href="#contact">Contact</a></li><li><a href="mailto:hello@reviewus.space">hello@reviewus.space</a></li></ul>
-    <div class="bot"><span>© 2026 ReviewUs</span><a href="#top">Back to top ↑</a></div>
+    <div><a class="logo" href="#top">reviewus<i></i></a><p style="margin:14px 0 0;max-width:34ch" data-i18n="footer.blurb">Marketing, sales and engineering from one small team.</p></div>
+    <ul>
+      <li><a href="#team" data-i18n="nav.team">Team</a></li>
+      <li><a href="#aboutus" data-open data-i18n="nav.about">About us</a></li>
+      <li><a href="#work" data-i18n="nav.work">Work</a></li>
+      <li><a href="#process" data-i18n="nav.process">Process</a></li>
+    </ul>
+    <ul>
+      <li><a href="#aboutus" data-open data-i18n="nav.about">About us</a></li>
+      <li><a href="#contact" data-i18n="footer.contact">Contact</a></li>
+      <li><a href="mailto:hello@reviewus.space">hello@reviewus.space</a></li>
+    </ul>
+    <div class="bot"><span>&copy; 2026 ReviewUs</span><a href="#top" data-i18n="footer.top">Back to top &#8593;</a></div>
   </div>
 </footer>
 
-<div class="panel" id="aboutus" role="dialog" aria-modal="true" aria-label="About us" data-lenis-prevent>
-  <div class="pbar"><a class="logo" href="#top" data-close>reviewus<i></i></a><button class="close" type="button" data-close>Close <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="panel" id="aboutus" role="dialog" aria-modal="true" data-i18n-attr="aria-label:about.label" data-lenis-prevent>
+  <div class="pbar"><a class="logo" href="#top" data-close>reviewus<i></i></a><button class="close" type="button" data-close><span data-i18n="about.close">Close</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <section class="band">
   <div class="wrap">
-    <div class="head rv"><span class="lbl2">About us</span><h2>The people behind the work.</h2><p class="lede">Who we are, how we got here and the work we do every day.</p></div>
+    <div class="head rv"><span class="lbl2" data-i18n="about.label">About us</span><h2 data-i18n="about.h2">The people behind the work.</h2><p class="lede" data-i18n="about.lede">Who we are, how we got here and the work we do every day.</p></div>
     <div class="people">
 
       <article class="person rv" style="--c:#3247ff">
-        <div class="gal g2"><figure class="shot tall" style="--c:#3247ff;--d2:0.00s"><img src="/portfolio/assets/team/teo-1.webp?v=2" alt="Working from anywhere" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption>Working from anywhere</figcaption></figure><figure class="shot tall" style="--c:#3247ff;--d2:0.12s"><img src="/portfolio/assets/team/teo-2.webp?v=3" alt="Ad creatives for an olive oil shop" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption>Ad creatives for an olive oil shop</figcaption></figure><figure class="shot tall" style="--c:#3247ff;--d2:0.24s"><img src="/portfolio/assets/team/teo-3.webp?v=2" alt="Editing an event video" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption>Editing an event video</figcaption></figure><figure class="shot tall" style="--c:#3247ff;--d2:0.36s"><img src="/portfolio/assets/team/teo-4.webp?v=2" alt="Shooting content" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption>Shooting content</figcaption></figure></div>
+        <div class="gal g2"><figure class="shot tall" style="--c:#3247ff;--d2:0.00s"><img src="/portfolio/assets/team/teo-1.webp?v=2" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption data-i18n="about.teo.cap1">Working from anywhere</figcaption></figure><figure class="shot tall" style="--c:#3247ff;--d2:0.12s"><img src="/portfolio/assets/team/teo-2.webp?v=3" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption data-i18n="about.teo.cap2">Ad creatives for an olive oil shop</figcaption></figure><figure class="shot tall" style="--c:#3247ff;--d2:0.24s"><img src="/portfolio/assets/team/teo-3.webp?v=2" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption data-i18n="about.teo.cap3">Editing an event video</figcaption></figure><figure class="shot tall" style="--c:#3247ff;--d2:0.36s"><img src="/portfolio/assets/team/teo-4.webp?v=2" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption data-i18n="about.teo.cap4">Shooting content</figcaption></figure></div>
         <div class="txt2">
-          <p class="who2">Marketing strategy &amp; growth</p>
+          <p class="who2" data-i18n="role.teo">Marketing strategy &amp; growth</p>
           <h3>Teo</h3>
-          <p>Teo started in content strategy, learning exactly what makes people stop scrolling and pay attention. From there he moved into paid marketing, where every idea has to prove itself in real numbers.</p>
-          <p>Today he leads strategy for every project the team takes on. He researches the market, finds the angle competitors missed and turns it into campaigns, ad creative and funnels built to convert. He lives inside the platforms he advertises on, so he knows which trends are worth chasing and which ones to skip.</p>
-          <div class="stats"><div><b>2+</b><span>Years in marketing</span></div><div><b>3+</b><span>Years in strategy &amp; content</span></div></div>
+          <p data-i18n="about.teo.p1">Teo started in content strategy, learning exactly what makes people stop scrolling and pay attention. From there he moved into paid marketing, where every idea has to prove itself in real numbers.</p>
+          <p data-i18n="about.teo.p2">Today he leads strategy for every project the team takes on. He researches the market, finds the angle competitors missed and turns it into campaigns, ad creative and funnels built to convert. He lives inside the platforms he advertises on, so he knows which trends are worth chasing and which ones to skip.</p>
+          <div class="stats"><div><b>2+</b><span data-i18n="about.teo.s1">Years in marketing</span></div><div><b>3+</b><span data-i18n="about.teo.s2">Years in strategy &amp; content</span></div></div>
         </div>
       </article>
 
       <article class="person rv" style="--c:#ff5d3a">
-        <div class="gal"><div class="shot big" style="--c:#ff5d3a;--d2:0.0s"><img src="/portfolio/assets/team/michael-1.jpg" alt="Michael work screenshot 1" loading="lazy" onerror="this.parentElement.classList.add('empty')"><div class="ph2"><i><b></b><b></b><b></b></i><s></s><s></s><s></s><em>Screenshot coming soon</em></div></div><div class="shot" style="--c:#ff5d3a;--d2:0.12s"><img src="/portfolio/assets/team/michael-2.jpg" alt="Michael work screenshot 2" loading="lazy" onerror="this.parentElement.classList.add('empty')"><div class="ph2"><i><b></b><b></b><b></b></i><s></s><s></s><s></s><em>Screenshot coming soon</em></div></div><div class="shot" style="--c:#ff5d3a;--d2:0.24s"><img src="/portfolio/assets/team/michael-3.jpg" alt="Michael work screenshot 3" loading="lazy" onerror="this.parentElement.classList.add('empty')"><div class="ph2"><i><b></b><b></b><b></b></i><s></s><s></s><s></s><em>Screenshot coming soon</em></div></div></div>
+        <div class="gal"><div class="shot big" style="--c:#ff5d3a;--d2:0.0s"><img src="/portfolio/assets/team/michael-1.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><div class="ph2"><i><b></b><b></b><b></b></i><s></s><s></s><s></s><em data-i18n="about.soon">Screenshot coming soon</em></div></div><div class="shot" style="--c:#ff5d3a;--d2:0.12s"><img src="/portfolio/assets/team/michael-2.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><div class="ph2"><i><b></b><b></b><b></b></i><s></s><s></s><s></s><em data-i18n="about.soon">Screenshot coming soon</em></div></div><div class="shot" style="--c:#ff5d3a;--d2:0.24s"><img src="/portfolio/assets/team/michael-3.jpg" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><div class="ph2"><i><b></b><b></b><b></b></i><s></s><s></s><s></s><em data-i18n="about.soon">Screenshot coming soon</em></div></div></div>
         <div class="txt2">
-          <p class="who2">Sales, closing &amp; partnerships</p>
+          <p class="who2" data-i18n="role.michael">Sales, closing &amp; partnerships</p>
           <h3>Michael</h3>
-          <p>Michael is the voice clients hear first and the reason they sign. He turns interest into conversations and conversations into long term partnerships, with a straightforward style people trust.</p>
-          <p>More about Michael coming soon.</p>
+          <p data-i18n="about.michael.p1">Michael is the voice clients hear first and the reason they sign. He turns interest into conversations and conversations into long term partnerships, with a straightforward style people trust.</p>
+          <p data-i18n="about.michael.p2">More about Michael coming soon.</p>
         </div>
       </article>
 
       <article class="person rv" style="--c:#16c2a3">
-        <div class="gal"><figure class="shot big wide" style="--c:#16c2a3;--d2:0s"><img src="/portfolio/assets/team/pkb-1.webp?v=2" alt="His hardware and coding workbench" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption>His hardware and coding workbench</figcaption></figure><figure class="shot " style="--c:#16c2a3;--d2:0.12s"><img src="/portfolio/assets/team/pkb-2.webp" alt="Building the ClashTX platform" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption>Building the ClashTX platform</figcaption></figure><figure class="shot " style="--c:#16c2a3;--d2:0.24s"><img src="/portfolio/assets/team/pkb-3.webp" alt="Security testing before launch" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption>Security testing before launch</figcaption></figure></div>
+        <div class="gal"><figure class="shot big wide" style="--c:#16c2a3;--d2:0s"><img src="/portfolio/assets/team/pkb-1.webp?v=2" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption data-i18n="about.pkb.cap1">His hardware and coding workbench</figcaption></figure><figure class="shot " style="--c:#16c2a3;--d2:0.12s"><img src="/portfolio/assets/team/pkb-2.webp" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption data-i18n="about.pkb.cap2">Building the ClashTX platform</figcaption></figure><figure class="shot " style="--c:#16c2a3;--d2:0.24s"><img src="/portfolio/assets/team/pkb-3.webp" alt="" loading="lazy" onerror="this.parentElement.classList.add('empty')"><figcaption data-i18n="about.pkb.cap3">Security testing before launch</figcaption></figure></div>
         <div class="txt2">
-          <p class="who2">Engineering &amp; security</p>
+          <p class="who2" data-i18n="role.pkb">Engineering &amp; security</p>
           <h3>PKB</h3>
-          <p>PKB has been writing code for more than eight years and has spent the last three working as a freelance developer. He builds complete products from scratch: web apps, backends, dashboards and the integrations that hold them together, like the ClashTX platform shown here.</p>
-          <p>Security is where he goes deepest. Before anything we build goes live, he attacks it himself with the same tools real attackers use, from network scans to full penetration tests, and fixes every weak spot he finds. Away from the screen he solders his own hardware and sharpens his problem solving on competitive programming challenges.</p>
-          <div class="stats"><div><b>8+</b><span>Years of coding</span></div><div><b>3+</b><span>Years as a freelancer</span></div></div>
+          <p data-i18n="about.pkb.p1">PKB has been writing code for more than eight years and has spent the last three working as a freelance developer. He builds complete products from scratch: web apps, backends, dashboards and the integrations that hold them together, like the ClashTX platform shown here.</p>
+          <p data-i18n="about.pkb.p2">Security is where he goes deepest. Before anything we build goes live, he attacks it himself with the same tools real attackers use, from network scans to full penetration tests, and fixes every weak spot he finds. Away from the screen he solders his own hardware and sharpens his problem solving on competitive programming challenges.</p>
+          <div class="stats"><div><b>8+</b><span data-i18n="about.pkb.s1">Years of coding</span></div><div><b>3+</b><span data-i18n="about.pkb.s2">Years as a freelancer</span></div></div>
         </div>
       </article>
 
@@ -381,98 +461,160 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 {
 const EMAIL='hello@reviewus.space';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const t=k=>i18n.t(k);
 const ic={
   vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>',
   mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 6m0-6-5 6"/></svg>'
 };
 
-/* headline word reveal */
-const h=document.getElementById('h1');
-h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="animation-delay:${.1+i*.06}s">${w}</span></span>`).join(' ');
-
-/* team */
-const team=[
- {n:'Teo',c:'#3247ff',r:'Marketing strategy & growth',
-  p:'Teo researches a project before anything gets spent on it. He maps the market, studies what competitors are winning with, then builds the offer, the ads and the funnel around what he finds.',
-  s:['Market research','Competitor analysis','Meta ads strategy','Creative testing','Funnels','Positioning','Copywriting','Short form video','Launch campaigns','Analytics']},
- {n:'Michael',c:'#ff5d3a',r:'Sales, closing & partnerships',
-  p:'Michael takes the leads marketing brings in and turns them into signed clients. He handles the first message, the discovery call, the proposal, the negotiation and every renewal after.',
-  s:['Closing','Negotiation','Outbound','Discovery calls','Proposals','Pricing','Pipeline & CRM','Partnerships','Account management','Retention']},
- {n:'PKB',c:'#16c2a3',r:'Engineering & security',
-  p:'PKB builds the websites, AI integrations and automations behind every campaign, and makes sure they’re secure. Fast for your customers, closed to everyone else.',
-  s:['Security audits','Penetration testing','Full stack dev','AI & chatbots','Cloud infrastructure','APIs & automation','GDPR data handling','Performance','Monitoring','Incident response']}
-];
-const P="M24 98 C90 98,110 52,170 52 S230 75,248 75";
-const viz={
- Teo:c=>`<span class="tagv">Campaign performance</span><svg viewBox="0 0 300 150">${[0,1,2,3,4,5,6,7].map(i=>`<rect class="bar" style="--i:${i}" x="${24+i*33}" y="${122-(28+i*10)}" width="18" height="${28+i*10}" rx="3" fill="${c}" opacity="${(.25+i*.09).toFixed(2)}"/>`).join('')}<path class="trend" d="M30 108 C80 100,110 84,150 72 S230 40,282 30" fill="none" stroke="#f2f1ee" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="123" x2="290" y2="123" stroke="#23263a"/></svg>`,
- Michael:c=>`<span class="tagv">Lead to signed client</span><svg viewBox="0 0 300 150"><path d="${P}" fill="none" stroke="#23263a" stroke-width="2"/>${['Lead','Call','Offer'].map((t,i)=>`<circle cx="${[24,108,175][i]}" cy="${[98,68,52][i]}" r="4" fill="#3a3e55"/><text x="${[24,108,175][i]}" y="${[120,92,38][i]}" fill="#8e90a0" font-size="11" text-anchor="middle" font-family="Inter Tight,sans-serif">${t}</text>`).join('')}${[0,1,2,3].map(i=>`<circle class="lead" style="--i:${i};offset-path:path('${P}')" r="5" fill="${c}"/>`).join('')}<g class="closed"><circle cx="262" cy="75" r="17" fill="${c}"/><path class="tick" d="M254 75 l6 6 l11 -12" fill="none" stroke="#160804" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="262" y="114" fill="#8e90a0" font-size="11" text-anchor="middle" font-family="Inter Tight,sans-serif">Signed</text></svg>`,
- PKB:c=>`<span class="tagv">Build &amp; secure</span><svg viewBox="0 0 300 150">${[0,1,2,3,4].map(i=>`<rect class="code" style="--i:${i}" x="${[20,36,36,52,20][i]}" y="${38+i*19}" width="${[120,96,140,70,108][i]}" height="7" rx="3.5" fill="${i==2?c:'#3a3e55'}"/>`).join('')}<g transform="translate(236 78)"><path d="M0 -40 L32 -28 V2 C32 22,18 34,0 40 C-18 34,-32 22,-32 2 V-28 Z" fill="none" stroke="${c}" stroke-width="2"/><rect x="-11" y="-4" width="22" height="18" rx="3" fill="${c}"/><path d="M-6 -4 v-6 a6 6 0 0 1 12 0 v6" fill="none" stroke="${c}" stroke-width="2.5"/><g class="scan"><line x1="-30" x2="30" y1="0" y2="0" stroke="${c}" stroke-width="1.5" opacity=".7"/></g></g></svg>`
-};
-document.getElementById('teamGrid').innerHTML=team.map((m,k)=>`
- <article class="mem rv" style="--d:${k*.12}s;--c:${m.c}">
-  <div class="viz" aria-hidden="true">${viz[m.n](m.c)}</div>
-  <div class="body"><h3><span class="mask"><span>${m.n}</span></span></h3>
-  <p class="role">${m.r}</p><p>${m.p}</p>
-  <ul class="skills">${m.s.map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul></div>
- </article>`).join('');
-
-/* process */
-const steps=[
- ['Research','Teo','We study your market, audience and competitors until we know which message wins.'],
- ['Launch','Teo & PKB','The strategy becomes ads and a landing page that is fast, tracked and secure.'],
- ['Close','Michael','Every lead gets a real conversation, a clear proposal and a follow up.'],
- ['Scale','All three','We put more behind what converts and keep the systems behind it safe.']
-];
-document.getElementById('steps').innerHTML=steps.map((s,k)=>`<li class="step rv" style="--d:${k*.1}s"><span class="who">${s[1]}</span><h3>${s[0]}</h3><p>${s[2]}</p></li>`).join('');
-
-/* sound buttons */
-document.querySelectorAll('.snd').forEach(b=>{
-  b.innerHTML=ic.mute;
-  b.addEventListener('click',e=>{e.stopPropagation();const v=b.parentElement.querySelector('video');
-    document.querySelectorAll('video').forEach(o=>{if(o!==v){o.muted=true;const ob=o.parentElement.querySelector('.snd');if(ob)ob.innerHTML=ic.mute}});
-    v.muted=!v.muted;b.innerHTML=v.muted?ic.mute:ic.vol;v.play().catch(()=>{});});
+/* ---------- reveal ---------- */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+const wire=scope=>scope.querySelectorAll('.rv').forEach(el=>{
+  if(el.classList.contains('in'))return;
+  if(el.getBoundingClientRect().top<innerHeight*.95)el.classList.add('in');else ro.observe(el);
 });
 
-/* reveal + lazy video play */
-const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+/* ---------- headline ---------- */
+const h=document.getElementById('h1');
+function headline(){
+  const raw=t('hero.h1');
+  h.innerHTML=raw.split(' ').map((w,i)=>`<span class="w"><span style="animation-delay:${(.12+i*.065).toFixed(3)}s">${w}</span></span>`).join(' ');
+}
+
+/* ---------- team ---------- */
+const MEM=[{k:'teo',n:'Teo',c:'#3247ff'},{k:'michael',n:'Michael',c:'#ff5d3a'},{k:'pkb',n:'PKB',c:'#16c2a3'}];
+const P="M24 98 C90 98,110 52,170 52 S230 75,248 75";
+const viz={
+ teo:c=>`<span class="tagv">${t('viz.teo')}</span><svg viewBox="0 0 300 150">${[0,1,2,3,4,5,6,7].map(i=>`<rect class="bar" style="--i:${i}" x="${24+i*33}" y="${122-(28+i*10)}" width="18" height="${28+i*10}" rx="3" fill="${c}" opacity="${(.25+i*.09).toFixed(2)}"/>`).join('')}<path class="trend" d="M30 108 C80 100,110 84,150 72 S230 40,282 30" fill="none" stroke="#f2f1ee" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="123" x2="290" y2="123" stroke="#23263a"/></svg>`,
+ michael:c=>`<span class="tagv">${t('viz.michael')}</span><svg viewBox="0 0 300 150"><path d="${P}" fill="none" stroke="#23263a" stroke-width="2"/>${[t('viz.lead'),t('viz.call'),t('viz.offer')].map((x,i)=>`<circle cx="${[24,108,175][i]}" cy="${[98,68,52][i]}" r="4" fill="#3a3e55"/><text x="${[24,108,175][i]}" y="${[120,92,38][i]}" fill="#8e90a0" font-size="11" text-anchor="middle" font-family="Inter Tight,sans-serif">${x}</text>`).join('')}${[0,1,2,3].map(i=>`<circle class="lead" style="--i:${i};offset-path:path('${P}')" r="5" fill="${c}"/>`).join('')}<g class="closed"><circle cx="262" cy="75" r="17" fill="${c}"/><path class="tick" d="M254 75 l6 6 l11 -12" fill="none" stroke="#160804" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="262" y="114" fill="#8e90a0" font-size="11" text-anchor="middle" font-family="Inter Tight,sans-serif">${t('viz.signed')}</text></svg>`,
+ pkb:c=>`<span class="tagv">${t('viz.pkb')}</span><svg viewBox="0 0 300 150">${[0,1,2,3,4].map(i=>`<rect class="code" style="--i:${i}" x="${[20,36,36,52,20][i]}" y="${38+i*19}" width="${[120,96,140,70,108][i]}" height="7" rx="3.5" fill="${i==2?c:'#3a3e55'}"/>`).join('')}<g transform="translate(236 78)"><path d="M0 -40 L32 -28 V2 C32 22,18 34,0 40 C-18 34,-32 22,-32 2 V-28 Z" fill="none" stroke="${c}" stroke-width="2"/><rect x="-11" y="-4" width="22" height="18" rx="3" fill="${c}"/><path d="M-6 -4 v-6 a6 6 0 0 1 12 0 v6" fill="none" stroke="${c}" stroke-width="2.5"/><g class="scan"><line x1="-30" x2="30" y1="0" y2="0" stroke="${c}" stroke-width="1.5" opacity=".7"/></g></g></svg>`
+};
+function team(){
+  document.getElementById('teamGrid').innerHTML=MEM.map((m,k)=>`
+ <article class="mem rv" style="--d:${k*.12}s;--c:${m.c}">
+  <div class="viz" aria-hidden="true">${viz[m.k](m.c)}</div>
+  <div class="body"><h3><span class="mask"><span>${m.n}</span></span></h3>
+  <p class="role">${t('role.'+m.k)}</p><p>${t('tm.'+m.k)}</p>
+  <ul class="skills">${t('sk.'+m.k).map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('')}</ul></div>
+ </article>`).join('');
+}
+function steps(){
+  document.getElementById('steps').innerHTML=[1,2,3,4].map((n,k)=>`<li class="step rv" style="--d:${k*.1}s"><span class="who">${t('st'+n+'.w')}</span><h3>${t('st'+n+'.t')}</h3><p>${t('st'+n+'.p')}</p></li>`).join('');
+}
+function needs(){
+  const s=document.getElementById('f-need'),at=s.selectedIndex<0?0:s.selectedIndex;
+  s.innerHTML=[1,2,3,4].map(n=>`<option>${t('form.o'+n)}</option>`).join('');
+  s.selectedIndex=at;
+}
+
+/* ---------- language switcher ---------- */
+const lang=document.getElementById('lang'),langBtn=document.getElementById('langBtn'),
+      langMenu=document.getElementById('langMenu'),langCur=document.getElementById('langCur');
+const tickSvg='<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>';
+langMenu.innerHTML=i18n.langs.map(l=>`<button type="button" role="option" data-lang="${l.code}" aria-selected="false"><span class="code">${l.label}</span><span class="name">${l.name}</span>${tickSvg}</button>`).join('');
+function markLang(){
+  const cur=i18n.current;
+  langCur.textContent=(i18n.langs.find(l=>l.code===cur)||i18n.langs[0]).label;
+  langMenu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===cur)));
+}
+const openLang=()=>{lang.classList.add('open');langBtn.setAttribute('aria-expanded','true')};
+const closeLang=()=>{lang.classList.remove('open');langBtn.setAttribute('aria-expanded','false')};
+langBtn.addEventListener('click',e=>{e.stopPropagation();lang.classList.contains('open')?closeLang():openLang()});
+langMenu.addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b)return;closeLang();i18n.set(b.dataset.lang)});
+document.addEventListener('click',e=>{if(!lang.contains(e.target))closeLang()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lang.classList.contains('open')){closeLang();langBtn.focus()}});
+
+/* ---------- render everything for the current language ---------- */
+function render(){
+  headline();team();steps();needs();markLang();
+  i18n.apply(document);
+  document.querySelectorAll('.snd').forEach(b=>{const v=b.parentElement.querySelector('video');b.innerHTML=(v&&!v.muted)?ic.vol:ic.mute});
+  wire(document);
+}
+i18n.onChange(render);
+render();
+
+/* ---------- sound ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.snd');if(!b)return;
+  e.stopPropagation();const v=b.parentElement.querySelector('video');if(!v)return;
+  document.querySelectorAll('video').forEach(o=>{if(o!==v){o.muted=true;const ob=o.parentElement.querySelector('.snd');if(ob)ob.innerHTML=ic.mute}});
+  v.muted=!v.muted;b.innerHTML=v.muted?ic.mute:ic.vol;v.play().catch(()=>{});
+});
+
+/* ---------- lazy video play ---------- */
 const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
   if(e.isIntersecting){if(v.dataset.src&&!v.src){v.src=v.dataset.src}v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 document.querySelectorAll('video').forEach(v=>vo.observe(v));
 
-/* nav, progress */
+/* ---------- nav, progress ---------- */
 const nav=document.getElementById('nav'),prog=document.getElementById('prog');
 const onScroll=()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;nav.classList.toggle('solid',y>30);prog.style.transform=`scaleX(${m>0?y/m:0})`};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* hero videos fade in once frames are ready */
-document.querySelectorAll('.phone video').forEach(v=>{const r=()=>v.classList.add('ready');if(v.readyState>=2)r();else{v.addEventListener('loadeddata',r);setTimeout(r,2500)}});
+/* ---------- hero motion graphic ---------- */
+const cv=document.getElementById('fxc');
+let fxOn=false;
+if(!reduce&&cv&&cv.getContext){
+  const ctx=cv.getContext('2d',{alpha:true});
+  let W=0,H=0,D=1,parts=[],visible=true;
+  const A=[50,71,255],B=[255,93,58];
+  const mk=()=>({x:Math.random()*W,y:Math.random()*H,l:Math.random()*120,m:200+Math.random()*320,w:(.5+Math.random()*1.6)*D,t:Math.random()});
+  function size(){
+    D=Math.min(devicePixelRatio||1,1.6);
+    const r=cv.getBoundingClientRect();
+    W=cv.width=Math.max(1,Math.round(r.width*D));H=cv.height=Math.max(1,Math.round(r.height*D));
+    ctx.fillStyle='#0b0c12';ctx.fillRect(0,0,W,H);
+    const n=innerWidth<720?90:innerWidth<1200?170:260;
+    parts=Array.from({length:n},mk);
+  }
+  const ang=(x,y,s)=>{
+    const f=.0013/D;
+    return Math.sin(x*f+s*.21)*1.45+Math.cos(y*f*1.25-s*.17)*1.25+Math.sin((x+y)*f*.55+s*.11)*.95;
+  };
+  function fxFrame(ms){
+    if(!visible)return;
+    const s=ms*.001;
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle='rgba(11,12,18,.030)';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    for(const p of parts){
+      const a=ang(p.x,p.y,s),nx=p.x+Math.cos(a)*1.15*D,ny=p.y+Math.sin(a)*1.15*D;
+      const mix=Math.min(1,Math.max(0,p.t*.55+(p.y/H)*.45));
+      const al=Math.sin(Math.PI*Math.min(1,p.l/p.m))*.52;
+      ctx.strokeStyle=`rgba(${Math.round(A[0]+(B[0]-A[0])*mix)},${Math.round(A[1]+(B[1]-A[1])*mix)},${Math.round(A[2]+(B[2]-A[2])*mix)},${al.toFixed(3)})`;
+      ctx.lineWidth=p.w;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
+      p.x=nx;p.y=ny;p.l++;
+      if(p.l>p.m||nx<-60||nx>W+60||ny<-60||ny>H+60)Object.assign(p,mk(),{l:0});
+    }
+  }
+  size();fxOn=true;
+  requestAnimationFrame(()=>cv.classList.add('on'));
+  let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,220)},{passive:true});
+  new IntersectionObserver(es=>es.forEach(e=>visible=e.isIntersecting),{threshold:0}).observe(document.getElementById('top'));
+  window.__fx=fxFrame;
+}
 
-/* smooth scroll (Lenis), falls back to native smooth scrolling */
+/* ---------- smooth scroll ---------- */
 let lenis=null;
 if(!reduce&&window.Lenis){
-  try{lenis=new Lenis({duration:1.15,easing:t=>1-Math.pow(1-t,4),smoothWheel:true});
-    document.querySelectorAll('a[href^="#"]:not([data-open]):not([data-close])').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?0:document.querySelector(id);if(t!==null){e.preventDefault();lenis.scrollTo(t,{offset:id==='#top'?0:-70})}}));
+  try{lenis=new Lenis({duration:1.15,easing:x=>1-Math.pow(1-x,4),smoothWheel:true});
+    document.querySelectorAll('a[href^="#"]:not([data-open]):not([data-close])').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const el=id==='#top'?0:document.querySelector(id);if(el!==null){e.preventDefault();lenis.scrollTo(el,{offset:id==='#top'?0:-70})}}));
   }catch(err){lenis=null}
 }
 
-/* one animation loop: smooth scroll, hero tilt, gentle parallax */
-const fan=document.getElementById('fan');
+/* ---------- one animation loop ---------- */
 const par=[...document.querySelectorAll('.case .media')].map(m=>[m,[...m.querySelectorAll('.tile')]]);
-let tx=0,ty=0,cx=0,cy=0;
 if(!reduce){
-  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;ty=(e.clientX/innerWidth-.5)*12;tx=(e.clientY/innerHeight-.5)*-8},{passive:true});
-  const tick=t=>{
-    if(lenis)lenis.raf(t);
-    cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
-    const sy=scrollY;
-    if(sy<innerHeight*1.2)fan.style.transform=`translate3d(0,${(sy*.12).toFixed(1)}px,0) rotateX(${cx.toFixed(3)}deg) rotateY(${cy.toFixed(3)}deg)`;
+  const tick=ms=>{
+    if(lenis)lenis.raf(ms);
+    if(fxOn)window.__fx(ms);
     if(innerWidth>980)for(const [m,ts] of par){const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const d=(r.top+r.height/2-innerHeight/2)/innerHeight;ts.forEach((el,i)=>el.style.transform=`translate3d(0,${(d*-(14+(i%3)*10)).toFixed(1)}px,0)`)}
     requestAnimationFrame(tick)};
   requestAnimationFrame(tick);
 }
 
-/* about us panel */
+/* ---------- about panel ---------- */
 const panel=document.getElementById('aboutus');let lastFocus=null;
 const openPanel=()=>{lastFocus=document.activeElement;panel.classList.add('open');document.body.classList.add('locked');panel.scrollTop=0;if(lenis)lenis.stop();setTimeout(()=>panel.querySelector('.close').focus({preventScroll:true}),400)};
 const closePanel=()=>{panel.classList.remove('open');document.body.classList.remove('locked');if(lenis)lenis.start();if(lastFocus)lastFocus.focus({preventScroll:true})};
@@ -481,13 +623,14 @@ panel.querySelectorAll('[data-close]').forEach(a=>a.addEventListener('click',e=>
 addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closePanel()});
 if(location.hash==='#aboutus')openPanel();
 
-/* contact form */
+/* ---------- contact form ---------- */
 document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();
-  const n=document.getElementById('f-name').value.trim(),m=document.getElementById('f-mail').value,need=document.getElementById('f-need').value,msg=document.getElementById('f-msg').value;
-  const body=`Name: ${n}\nEmail: ${m}\nNeed: ${need}\n\n${msg}`;
+  const n=document.getElementById('f-name').value.trim(),m=document.getElementById('f-mail').value,
+        need=document.getElementById('f-need').value,msg=document.getElementById('f-msg').value;
+  const body=`${t('form.name')}: ${n}\n${t('form.mail')}: ${m}\n${t('form.need')} ${need}\n\n${msg}`;
   const ok=document.getElementById('ok');ok.style.display='block';
-  ok.textContent=`Thanks${n?', '+n:''}. Your email app should open with the message ready. If it doesn't, write to ${EMAIL}.`;
-  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('New project: '+need)}&body=${encodeURIComponent(body)}`;
+  ok.textContent=t('form.ok').replace('{name}',n?', '+n:'').replace('{email}',EMAIL);
+  location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(t('form.subject')+need)}&body=${encodeURIComponent(body)}`;
 });
 }
 </script>
