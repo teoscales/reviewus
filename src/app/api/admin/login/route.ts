@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import {
-  adminBusinessSlug,
+  adminBusinessScope,
   checkAdminLogin,
   clearAdminSession,
   getAdminSession,
@@ -15,6 +15,7 @@ export async function GET() {
   return NextResponse.json({
     admin: true,
     businessSlug: session.businessSlug,
+    scope: session.businessSlug,
   });
 }
 
@@ -30,9 +31,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Could not sign in" }, { status: 401 });
   }
 
-  const slug = adminBusinessSlug();
-  setAdminSession(slug);
-  return NextResponse.json({ ok: true, businessSlug: slug });
+  const scope = adminBusinessScope();
+  setAdminSession(scope);
+  return NextResponse.json({ ok: true, businessSlug: scope, scope });
 }
 
 export async function DELETE() {

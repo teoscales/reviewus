@@ -137,3 +137,124 @@ body {
     animation: ru-thanks-fade-up 0.01s both;
   }
 }
+
+/* Shared ReviewUs admin */
+@keyframes ru-admin-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0) scale(1.05);
+  }
+}
+
+@keyframes ru-admin-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 14px, 0) scale(1.08);
+  }
+}
+
+@keyframes ru-admin-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ru-admin-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.ru-admin-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(26, 115, 232, 0.14), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(251, 188, 4, 0.12), transparent 50%),
+    linear-gradient(180deg, #f8fbff 0%, #ffffff 42%, #f5f7fb 100%);
+}
+
+.ru-admin-orb {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(8px);
+  animation: ru-admin-float 12s ease-in-out infinite;
+}
+
+.ru-admin-orb-a {
+  top: 8%;
+  left: -4rem;
+  width: 16rem;
+  height: 16rem;
+  background: rgba(26, 115, 232, 0.18);
+}
+
+.ru-admin-orb-b {
+  top: 42%;
+  right: -5rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(66, 133, 244, 0.12);
+  animation-name: ru-admin-float-alt;
+  animation-duration: 15s;
+}
+
+.ru-admin-orb-c {
+  bottom: 6%;
+  left: 30%;
+  width: 10rem;
+  height: 10rem;
+  background: rgba(251, 188, 4, 0.16);
+  animation-duration: 10s;
+  animation: ru-admin-soft-pulse 6s ease-in-out infinite, ru-admin-float 14s ease-in-out infinite;
+}
+
+.ru-admin-panel {
+  position: relative;
+  z-index: 1;
+  animation: ru-admin-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ru-admin-card {
+  animation: ru-admin-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ru-admin-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.ru-admin-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.ru-admin-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ru-admin-orb,
+  .ru-admin-orb-c {
+    animation: none;
+  }
+
+  .ru-admin-panel,
+  .ru-admin-card {
+    animation: none;
+  }
+}
