@@ -77,6 +77,25 @@ export function AdminView() {
     setData(null);
   }
 
+  async function removeReview(id: string) {
+    const confirmed = window.confirm(
+      "Smazat toto hodnocení? Už se nebude počítat do statistik.",
+    );
+    if (!confirmed) return;
+
+    const res = await fetch("/api/admin/reviews", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    });
+    if (!res.ok) {
+      setError("Hodnocení se nepodařilo smazat");
+      return;
+    }
+    setError("");
+    await refresh();
+  }
+
   if (authed && data) {
     const maxStar = Math.max(1, ...Object.values(data.stats.stars));
     const title =
@@ -123,14 +142,24 @@ export function AdminView() {
         {data.reviews.length === 0 ? (
           <p className="mt-3 text-[14px] text-[#a3a3a3]">Zatím žádná. Seznam se obnovuje živě.</p>
         ) : (
+          {error ? <p className="mt-2 text-[13px] text-[#f87171]">{error}</p> : null}
           <ul className="mt-4 space-y-3">
             {data.reviews.map((review) => (
               <li key={review.id} className="rounded-xl border border-[#2a2a2a] bg-[#121212] p-4">
-                <p className="text-[13px] text-[#a3a3a3]">
-                  {"★".repeat(review.rating)}
-                  {"☆".repeat(5 - review.rating)} ·{" "}
-                  {new Date(review.createdAt).toLocaleString()}
-                </p>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-[13px] text-[#a3a3a3]">
+                    {"★".repeat(review.rating)}
+                    {"☆".repeat(5 - review.rating)} ·{" "}
+                    {new Date(review.createdAt).toLocaleString()}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => void removeReview(review.id)}
+                    className="shrink-0 text-[12px] text-[#a3a3a3] underline-offset-2 hover:text-[#f87171] hover:underline"
+                  >
+                    Smazat
+                  </button>
+                </div>
                 {review.comment ? (
                   <p className="mt-2 text-[15px] leading-6 text-[#f5f5f5]">{review.comment}</p>
                 ) : (
