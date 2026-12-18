@@ -1,4 +1,9 @@
+import {
+  BusinessReviewPage,
+  businessPageMetadata,
+} from "@/components/BusinessReviewPage";
 import { ReviewGate } from "@/components/ReviewGate";
+import { getBusiness } from "@/lib/businesses";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +20,9 @@ function businessNameFromSlug(slug: string) {
 }
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
+  const configured = getBusiness(params.slug);
+  if (configured) return businessPageMetadata(params.slug);
+
   const name = businessNameFromSlug(params.slug);
   return {
     title: `Rate ${name}`,
@@ -23,6 +31,10 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 }
 
 export default function ReviewPage({ params }: { params: { slug: string } }) {
+  if (getBusiness(params.slug)) {
+    return <BusinessReviewPage slug={params.slug} />;
+  }
+
   const businessName = businessNameFromSlug(params.slug);
   const googleReviewLink = process.env.GOOGLE_REVIEW_LINK ?? "";
 
@@ -30,7 +42,7 @@ export default function ReviewPage({ params }: { params: { slug: string } }) {
     <ReviewGate
       slug={params.slug}
       businessName={businessName || params.slug}
-      googleReviewLink={googleReviewLink}
+      googleReviewLink={googleReviewLink || undefined}
     />
   );
 }
