@@ -10,6 +10,21 @@ Configured businesses live under `/<slug>` (e.g. `/test`, `/hellfight`). Generic
 2. Put assets in `public/businesses/<slug>/`.
 3. Add `src/app/<slug>/page.tsx` that renders `<BusinessReviewPage slug="..." />` (same as `/test` and `/hellfight`).
 
+## Admin (`/admin`)
+
+Hell Fight review inbox at `/admin`. Credentials come **only** from environment variables — never commit them.
+
+On Vercel (Production) set:
+
+| Variable | Value |
+|---|---|
+| `ADMIN_USERNAME` | `hellfight` |
+| `ADMIN_PASSWORD` | `hellfight12` |
+| `ADMIN_BUSINESS_SLUG` | `hellfight` (optional, this is the default) |
+| `ADMIN_SECRET` | any long random string (optional; falls back to other secrets) |
+
+Locally, copy `.env.example` → `.env.local` and fill the same keys.
+
 ```bash
 npm install
 npm run dev
