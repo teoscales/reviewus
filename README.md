@@ -12,15 +12,15 @@ Configured businesses live under `/<slug>` (e.g. `/test`, `/hellfight`). Generic
 
 ## Admin (`/admin`)
 
-Hell Fight review inbox at `/admin`. Credentials come **only** from environment variables — never commit them.
+Shared ReviewUs inbox for **all** business pages (`/hellfight`, `/podnik`, …). Credentials come **only** from environment variables — never commit them.
 
 On Vercel (Production) set:
 
 | Variable | Value |
 |---|---|
-| `ADMIN_USERNAME` | `hellfight` |
-| `ADMIN_PASSWORD` | `hellfight12` |
-| `ADMIN_BUSINESS_SLUG` | `hellfight` (optional, this is the default) |
+| `ADMIN_USERNAME` | your admin user (e.g. `hellfight`) |
+| `ADMIN_PASSWORD` | your admin password (e.g. `hellfight12`) |
+| `ADMIN_BUSINESS_SLUG` | leave empty / `all` for every business (recommended). Set a slug only to lock the inbox to one page. |
 | `ADMIN_SECRET` | any long random string (optional; falls back to other secrets) |
 
 Locally, copy `.env.example` → `.env.local` and fill the same keys.

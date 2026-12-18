@@ -29,14 +29,25 @@ export function adminUsername() {
   return (process.env.ADMIN_USERNAME || "").trim();
 }
 
-/** Password from env only — set on Vercel (e.g. hellfight12). */
+/** Password from env only — set on Vercel. */
 export function adminPassword() {
   return process.env.ADMIN_PASSWORD || "";
 }
 
-/** Which business slug this admin may view (default hellfight). */
+/**
+ * Scope for this admin login.
+ * Empty / `all` / `*` → all businesses (shared /admin).
+ * Otherwise only that slug (e.g. hellfight).
+ */
+export function adminBusinessScope(): "all" | string {
+  const raw = (process.env.ADMIN_BUSINESS_SLUG || "").trim().toLowerCase();
+  if (!raw || raw === "*" || raw === "all") return "all";
+  return raw;
+}
+
+/** @deprecated use adminBusinessScope */
 export function adminBusinessSlug() {
-  return (process.env.ADMIN_BUSINESS_SLUG || "hellfight").trim().toLowerCase();
+  return adminBusinessScope();
 }
 
 /** Constant-time compare via HMAC digests so lengths never leak. */
@@ -56,9 +67,10 @@ export function checkAdminLogin(username: string, password: string) {
   return userOk && passOk;
 }
 
-export function setAdminSession(businessSlug = adminBusinessSlug()) {
+export function setAdminSession(scope = adminBusinessScope()) {
   const exp = Date.now() + WEEK * 1000;
-  const slug = businessSlug.trim().toLowerCase() || "hellfight";
+  const slug =
+    (scope.trim().toLowerCase() || "all").replace(/[^a-z0-9_-]/g, "") || "all";
   const payload = `admin.${slug}.${exp}`;
   cookies().set(COOKIE, `${payload}.${sign(payload)}`, {
     httpOnly: true,
@@ -95,4 +107,9 @@ export function getAdminSession(): { businessSlug: string } | null {
 
 export function isAdmin() {
   return Boolean(getAdminSession());
+}
+
+export function adminCanAccessSlug(sessionSlug: string, reviewSlug: string) {
+  if (sessionSlug === "all") return true;
+  return sessionSlug === reviewSlug.trim().toLowerCase();
 }

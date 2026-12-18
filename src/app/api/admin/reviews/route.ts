@@ -1,11 +1,16 @@
 import { NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/admin-auth";
+import { adminCanAccessSlug, getAdminSession } from "@/lib/admin-auth";
 import {
   deleteReview,
   listReviews,
   reviewStats,
   type Review,
 } from "@/lib/reviews-store";
+
+function scopedReviews(all: Review[], sessionSlug: string) {
+  if (sessionSlug === "all") return all;
+  return all.filter((review) => review.business_slug.toLowerCase() === sessionSlug);
+}
 
 export async function GET() {
   const session = getAdminSession();
@@ -14,13 +19,16 @@ export async function GET() {
   }
 
   const all = await listReviews();
-  const reviews = all.filter(
-    (review: Review) => review.business_slug.toLowerCase() === session.businessSlug,
-  );
+  const reviews = scopedReviews(all, session.businessSlug);
   const stats = reviewStats(reviews);
+  const businesses = Array.from(
+    new Set(reviews.map((review) => review.business_slug.toLowerCase())),
+  ).sort();
 
   return NextResponse.json({
     businessSlug: session.businessSlug,
+    scope: session.businessSlug,
+    businesses,
     stats,
     reviews,
   });
@@ -48,7 +56,7 @@ export async function DELETE(request: Request) {
   if (!existing) {
     return NextResponse.json({ error: "Review not found" }, { status: 404 });
   }
-  if (existing.business_slug.toLowerCase() !== session.businessSlug) {
+  if (!adminCanAccessSlug(session.businessSlug, existing.business_slug)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
