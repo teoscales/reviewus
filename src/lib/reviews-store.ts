@@ -118,6 +118,26 @@ export async function addReview(input: {
   return review;
 }
 
+export async function deleteReview(id: string) {
+  const trimmed = id.trim();
+  if (!trimmed) return null;
+
+  const reviews = await listReviews();
+  const existing = reviews.find((review) => review.id === trimmed);
+  if (!existing) return null;
+
+  const next = reviews.filter((review) => review.id !== trimmed);
+  cache().reviews = next;
+  await writeFileStore(next);
+  try {
+    await writeBlob(next);
+  } catch {
+    // File cache still holds the deletion if Blob is paused.
+  }
+  blobReadAt = Date.now();
+  return existing;
+}
+
 export function reviewStats(reviews: Review[]) {
   const stars = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
   let sum = 0;
