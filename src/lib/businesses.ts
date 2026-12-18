@@ -18,6 +18,14 @@ export type BusinessTheme = {
   buttonText: string;
 };
 
+export type BusinessCopy = {
+  rateAndReview?: string;
+  rateExperience?: string;
+  shareExperience?: string;
+  whatWasItLike?: string;
+  shareDetails?: string;
+};
+
 export type BusinessConfig = {
   slug: string;
   name: string;
@@ -28,6 +36,8 @@ export type BusinessConfig = {
   notifyEmail?: string;
   socialLinks?: SocialLink[];
   theme?: BusinessTheme;
+  /** Optional per-language overrides for ReviewGate strings. */
+  copy?: Partial<Record<"en" | "cs" | "sk" | "de", BusinessCopy>>;
 };
 
 const lightTheme: BusinessTheme = {
@@ -92,6 +102,37 @@ export const businesses: Record<string, BusinessConfig> = {
       { label: "E-mail", href: "mailto:hellfight@email.cz" },
     ],
     theme: hellfightTheme,
+    // Used at the event table during fight cards (e.g. Hell Fight 12) — not venue "visit" copy.
+    copy: {
+      en: {
+        rateAndReview: "Rate the event",
+        rateExperience: "How was tonight's Hell Fight?",
+        shareExperience: "Tell us more about the event",
+        whatWasItLike: "Fights, atmosphere, organization…",
+        shareDetails: "Please share a few details about the event.",
+      },
+      cs: {
+        rateAndReview: "Ohodnoťte akci",
+        rateExperience: "Jak se vám líbila dnešní akce?",
+        shareExperience: "Napište víc o akci Hell Fight",
+        whatWasItLike: "Zápasy, atmosféra, organizace…",
+        shareDetails: "Napište prosím pár vět o akci.",
+      },
+      sk: {
+        rateAndReview: "Ohodnoťte akciu",
+        rateExperience: "Ako sa vám páčila dnešná akcia?",
+        shareExperience: "Napíšte viac o akcii Hell Fight",
+        whatWasItLike: "Zápasy, atmosféra, organizácia…",
+        shareDetails: "Napíšte prosím pár viet o akcii.",
+      },
+      de: {
+        rateAndReview: "Event bewerten",
+        rateExperience: "Wie war der Hell Fight heute Abend?",
+        shareExperience: "Erzählen Sie uns mehr vom Event",
+        whatWasItLike: "Kämpfe, Atmosphäre, Organisation…",
+        shareDetails: "Bitte schreiben Sie ein paar Zeilen zum Event.",
+      },
+    },
   },
 };
 
