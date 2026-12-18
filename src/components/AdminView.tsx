@@ -141,9 +141,8 @@ export function AdminView() {
               <p className="text-[13px] font-medium text-[#1a73e8]">ReviewUs</p>
               <h1 className="mt-1 text-[26px] font-normal tracking-tight">Přehled hodnocení</h1>
               <p className="mt-2 max-w-md text-[14px] leading-5 text-[#5f6368]">
-                Jedno místo pro hodnocení ze všech firemních stránek — například{" "}
-                <span className="text-[#202124]">/hellfight</span>,{" "}
-                <span className="text-[#202124]">/podnik</span> i dalších slugů.
+                Živý přehled hodnocení z firemních stránek ReviewUs — statistiky, komentáře a
+                možnost smazat testovací záznamy.
               </p>
             </div>
             <button
@@ -255,10 +254,8 @@ export function AdminView() {
             Správa hodnocení
           </h1>
           <p className="mt-3 text-[14px] leading-6 text-[#5f6368]">
-            Společný admin pro všechny firemní stránky na ReviewUs. Po přihlášení uvidíte
-            hodnocení z odkazů jako <span className="text-[#202124]">/hellfight</span>,{" "}
-            <span className="text-[#202124]">/podnik</span> a dalších — včetně statistik a
-            možnosti smazat testovací záznamy.
+            Přihlaste se pro správu hodnocení firemních stránek na ReviewUs. Po přihlášení
+            uvidíte živé statistiky, komentáře a možnost smazat testovací záznamy.
           </p>
 
           <form onSubmit={(event) => void login(event)} className="mt-7 space-y-3">
