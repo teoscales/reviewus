@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import type { BusinessTheme, SocialLink } from "@/lib/businesses";
+import type { BusinessCopy, BusinessTheme, SocialLink } from "@/lib/businesses";
 
 type Step = "rate" | "thanks" | "form" | "sent";
 type Language = "en" | "cs" | "sk" | "de";
@@ -154,6 +154,7 @@ export function ReviewGate({
   googleReviewLink,
   socialLinks,
   theme,
+  copy,
 }: {
   slug: string;
   businessName: string;
@@ -163,6 +164,7 @@ export function ReviewGate({
   googleReviewLink?: string;
   socialLinks?: SocialLink[];
   theme?: BusinessTheme;
+  copy?: Partial<Record<Language, BusinessCopy>>;
 }) {
   const [language, setLanguage] = useState<Language>("en");
   const [languageChoice, setLanguageChoice] = useState<LanguageChoice>("auto");
@@ -228,7 +230,7 @@ export function ReviewGate({
     }
   }
 
-  const text = translations[language];
+  const text = { ...translations[language], ...(copy?.[language] ?? {}) };
 
   function pick(value: number) {
     setRating(value);

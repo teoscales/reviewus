@@ -6,7 +6,7 @@ Configured businesses live under `/<slug>` (e.g. `/test`, `/hellfight`). Generic
 
 ## Add a business
 
-1. Add an entry in `src/lib/businesses.ts` (name, slug, tagline, logo, social links, theme, optional Google link / notify email).
+1. Add an entry in `src/lib/businesses.ts` (name, slug, tagline, logo, social links, theme, optional Google link / notify email / per-language `copy`).
 2. Put assets in `public/businesses/<slug>/`.
 3. Add `src/app/<slug>/page.tsx` that renders `<BusinessReviewPage slug="..." />` (same as `/test` and `/hellfight`).
 
