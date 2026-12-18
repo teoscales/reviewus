@@ -361,11 +361,34 @@ export function ReviewGate({
       </div>
 
       {thankYouStep ? (
-        <div className="mt-10 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center">
+        <div
+          className="ru-thanks-stage mt-10 text-center"
+          style={{ ["--ru-thanks-accent" as string]: colors.star }}
+        >
+          <div className="ru-thanks-burst" aria-hidden="true">
+            <span className="ru-thanks-ring" />
+            <span className="ru-thanks-ring" />
+            <span className="ru-thanks-ring" />
+            {THANKS_SPARKS.map((spark) => (
+              <span
+                key={spark.id}
+                className="ru-thanks-spark"
+                style={{
+                  ["--ru-spark-x" as string]: spark.x,
+                  ["--ru-spark-y" as string]: spark.y,
+                  animationDelay: spark.delay,
+                  background: spark.useAccent ? colors.accent : colors.star,
+                }}
+              />
+            ))}
+          </div>
+          <div className="ru-thanks-star mx-auto flex h-14 w-14 items-center justify-center">
             <StarIcon filled className="h-12 w-12" filledColor={colors.star} emptyColor={colors.starEmpty} />
           </div>
-          <h1 className="mt-4 text-[22px] font-normal leading-7" style={{ color: colors.foreground }}>
+          <h1
+            className="ru-thanks-title mt-4 text-[22px] font-normal leading-7"
+            style={{ color: colors.foreground }}
+          >
             {step === "thanks" ? text.thanks : showGoogleRedirect ? text.posted : text.thanks}
           </h1>
           {step === "thanks" && showGoogleRedirect ? (
@@ -373,7 +396,9 @@ export function ReviewGate({
               {text.redirect}
             </p>
           ) : null}
-          <SocialLinks links={links} colors={colors} />
+          <div className="ru-thanks-social">
+            <SocialLinks links={links} colors={colors} />
+          </div>
         </div>
       ) : (
         <>
@@ -468,6 +493,17 @@ export function ReviewGate({
     </main>
   );
 }
+
+const THANKS_SPARKS = [
+  { id: "n", x: "0px", y: "-42px", delay: "0.05s", useAccent: false },
+  { id: "ne", x: "34px", y: "-28px", delay: "0.1s", useAccent: true },
+  { id: "e", x: "44px", y: "0px", delay: "0.14s", useAccent: false },
+  { id: "se", x: "30px", y: "32px", delay: "0.18s", useAccent: true },
+  { id: "s", x: "0px", y: "44px", delay: "0.08s", useAccent: false },
+  { id: "sw", x: "-32px", y: "30px", delay: "0.16s", useAccent: true },
+  { id: "w", x: "-44px", y: "0px", delay: "0.12s", useAccent: false },
+  { id: "nw", x: "-30px", y: "-30px", delay: "0.2s", useAccent: true },
+] as const;
 
 function SocialLinks({ links, colors }: { links: SocialLink[]; colors: BusinessTheme }) {
   if (!links.length) return null;
