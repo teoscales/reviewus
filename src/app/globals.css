@@ -14,3 +14,126 @@ body {
   min-height: 100%;
   flex-direction: column;
 }
+
+/* Thank-you celebration (ReviewGate) */
+@keyframes ru-thanks-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ru-thanks-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+
+@keyframes ru-thanks-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ru-thanks-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--ru-spark-x), var(--ru-spark-y)) scale(0.2);
+  }
+}
+
+.ru-thanks-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.ru-thanks-burst {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 1.75rem;
+  width: 7.5rem;
+  height: 7.5rem;
+  transform: translate(-50%, -50%);
+}
+
+.ru-thanks-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--ru-thanks-accent, #e10600);
+  animation: ru-thanks-ring 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ru-thanks-ring:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.ru-thanks-ring:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+.ru-thanks-star {
+  position: relative;
+  z-index: 1;
+  animation: ru-thanks-pop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ru-thanks-title {
+  animation: ru-thanks-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.ru-thanks-social {
+  animation: ru-thanks-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+.ru-thanks-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: -0.2rem 0 0 -0.2rem;
+  border-radius: 9999px;
+  background: var(--ru-thanks-accent, #e10600);
+  animation: ru-thanks-spark 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ru-thanks-ring,
+  .ru-thanks-spark {
+    animation: none;
+    opacity: 0;
+  }
+
+  .ru-thanks-star,
+  .ru-thanks-title,
+  .ru-thanks-social {
+    animation: ru-thanks-fade-up 0.01s both;
+  }
+}
