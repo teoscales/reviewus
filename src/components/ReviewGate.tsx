@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import type { BusinessTheme, SocialLink } from "@/lib/businesses";
 
 type Step = "rate" | "thanks" | "form" | "sent";
 type Language = "en" | "cs" | "sk" | "de";
@@ -18,7 +19,7 @@ const translations = {
     slovak: "Slovenčina",
     german: "Deutsch",
     rateAndReview: "Rate and review",
-    thanks: "Thanks for the review",
+    thanks: "Thank you for your rating!",
     posted: "Your review was posted",
     redirect: "Taking you to Google to share it publicly.",
     ratingMeansALot: "Your rating means a lot.",
@@ -45,7 +46,7 @@ const translations = {
     slovak: "Slovenčina",
     german: "Deutsch",
     rateAndReview: "Ohodnoťte a napište recenzi",
-    thanks: "Děkujeme za recenzi",
+    thanks: "Děkujeme za vaše hodnocení!",
     posted: "Vaše recenze byla odeslána",
     redirect: "Přesměrováváme vás na Google, kde můžete recenzi zveřejnit.",
     ratingMeansALot: "Vaše hodnocení pro nás hodně znamená.",
@@ -72,7 +73,7 @@ const translations = {
     slovak: "Slovenčina",
     german: "Deutsch",
     rateAndReview: "Ohodnoťte a napíšte recenziu",
-    thanks: "Ďakujeme za recenziu",
+    thanks: "Ďakujeme za vaše hodnotenie!",
     posted: "Vaša recenzia bola odoslaná",
     redirect: "Presmerúvame vás na Google, kde môžete recenziu zverejniť.",
     ratingMeansALot: "Vaše hodnotenie pre nás veľa znamená.",
@@ -99,7 +100,7 @@ const translations = {
     slovak: "Slovenčina",
     german: "Deutsch",
     rateAndReview: "Bewerten und Rezension schreiben",
-    thanks: "Vielen Dank für Ihre Bewertung",
+    thanks: "Vielen Dank für Ihre Bewertung!",
     posted: "Ihre Rezension wurde veröffentlicht",
     redirect: "Sie werden zu Google weitergeleitet, um Ihre Rezension öffentlich zu teilen.",
     ratingMeansALot: "Ihre Bewertung bedeutet uns viel.",
@@ -120,6 +121,21 @@ const translations = {
   },
 } as const;
 
+const defaultTheme: BusinessTheme = {
+  mode: "light",
+  background: "#ffffff",
+  foreground: "#202124",
+  muted: "#5f6368",
+  accent: "#1a73e8",
+  accentText: "#1a73e8",
+  surface: "#ffffff",
+  border: "#dadce0",
+  star: "#fbbc04",
+  starEmpty: "#dadce0",
+  buttonBg: "#1a73e8",
+  buttonText: "#ffffff",
+};
+
 function detectLanguage(): Language {
   if (typeof navigator === "undefined") return "en";
   for (const candidate of navigator.languages?.length ? navigator.languages : [navigator.language]) {
@@ -132,11 +148,21 @@ function detectLanguage(): Language {
 export function ReviewGate({
   slug,
   businessName,
+  tagline,
+  logoSrc,
+  logoFallbackSrc,
   googleReviewLink,
+  socialLinks,
+  theme,
 }: {
   slug: string;
   businessName: string;
-  googleReviewLink: string;
+  tagline?: string;
+  logoSrc?: string;
+  logoFallbackSrc?: string;
+  googleReviewLink?: string;
+  socialLinks?: SocialLink[];
+  theme?: BusinessTheme;
 }) {
   const [language, setLanguage] = useState<Language>("en");
   const [languageChoice, setLanguageChoice] = useState<LanguageChoice>("auto");
@@ -147,6 +173,12 @@ export function ReviewGate({
   const [contact, setContact] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [logoFailed, setLogoFailed] = useState(false);
+
+  const colors = theme ?? defaultTheme;
+  const showGoogleRedirect = Boolean(googleReviewLink);
+  const links = socialLinks ?? [];
+  const activeLogoSrc = logoFailed ? logoFallbackSrc : logoSrc || logoFallbackSrc;
 
   useEffect(() => {
     let saved: string | null = null;
@@ -168,6 +200,22 @@ export function ReviewGate({
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty("--ru-bg", colors.background);
+    root.style.setProperty("--ru-fg", colors.foreground);
+    root.style.setProperty("--ru-muted", colors.muted);
+    root.style.setProperty("--ru-accent", colors.accent);
+    root.style.setProperty("--ru-border", colors.border);
+    root.style.setProperty("--ru-surface", colors.surface);
+    document.body.style.background = colors.background;
+    document.body.style.color = colors.foreground;
+    return () => {
+      document.body.style.background = "";
+      document.body.style.color = "";
+    };
+  }, [colors]);
 
   function changeLanguage(choice: LanguageChoice) {
     setLanguageChoice(choice);
@@ -197,12 +245,12 @@ export function ReviewGate({
 
   useEffect(() => {
     if (step !== "thanks") return;
-    if (!googleReviewLink) return;
+    if (!showGoogleRedirect || !googleReviewLink) return;
     const id = window.setTimeout(() => {
       window.location.assign(googleReviewLink);
     }, 1000);
     return () => window.clearTimeout(id);
-  }, [step, googleReviewLink]);
+  }, [step, showGoogleRedirect, googleReviewLink]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -248,16 +296,25 @@ export function ReviewGate({
 
   const shown = hover || rating;
   const initial = (businessName.trim().charAt(0) || "?").toUpperCase();
+  const thankYouStep = step === "thanks" || step === "sent";
 
   return (
-    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center px-5 py-10">
+    <main
+      className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center px-5 py-10"
+      style={{ background: colors.background, color: colors.foreground }}
+    >
       <div className="mb-5 flex justify-end">
-        <label className="flex items-center gap-2 text-[12px] text-[#5f6368]">
+        <label className="flex items-center gap-2 text-[12px]" style={{ color: colors.muted }}>
           <span>{text.language}</span>
           <select
             value={languageChoice}
             onChange={(event) => changeLanguage(event.target.value as LanguageChoice)}
-            className="rounded-md border border-[#dadce0] bg-white px-2 py-1.5 text-[13px] text-[#202124] outline-none focus:border-[#1a73e8]"
+            className="rounded-md border px-2 py-1.5 text-[13px] outline-none"
+            style={{
+              borderColor: colors.border,
+              background: colors.surface,
+              color: colors.foreground,
+            }}
           >
             <option value="auto">{text.auto}</option>
             <option value="en">{text.english}</option>
@@ -269,34 +326,56 @@ export function ReviewGate({
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8f0fe] text-lg font-medium text-[#1a73e8]">
-          {initial}
-        </div>
+        {activeLogoSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={activeLogoSrc}
+            alt={`${businessName} logo`}
+            width={44}
+            height={44}
+            className="h-11 w-11 shrink-0 rounded-full object-contain"
+            onError={() => {
+              if (!logoFailed && logoSrc && logoFallbackSrc && activeLogoSrc === logoSrc) {
+                setLogoFailed(true);
+              }
+            }}
+          />
+        ) : (
+          <div
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg font-medium"
+            style={{ background: colors.surface, color: colors.accentText, border: `1px solid ${colors.border}` }}
+          >
+            {initial}
+          </div>
+        )}
         <div className="min-w-0">
-          <p className="truncate text-[16px] font-medium leading-5 text-[#202124]">{businessName}</p>
-          <p className="mt-0.5 text-[13px] text-[#5f6368]">{text.rateAndReview}</p>
+          <p className="truncate text-[16px] font-medium leading-5" style={{ color: colors.foreground }}>
+            {businessName}
+          </p>
+          <p className="mt-0.5 text-[13px]" style={{ color: colors.muted }}>
+            {tagline || text.rateAndReview}
+          </p>
         </div>
       </div>
 
-      {step === "thanks" || step === "sent" ? (
+      {thankYouStep ? (
         <div className="mt-10 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center">
-            <StarIcon filled className="h-12 w-12" />
+            <StarIcon filled className="h-12 w-12" filledColor={colors.star} emptyColor={colors.starEmpty} />
           </div>
-          <h1 className="mt-4 text-[22px] font-normal leading-7 text-[#202124]">
-            {step === "thanks" ? text.thanks : text.posted}
+          <h1 className="mt-4 text-[22px] font-normal leading-7" style={{ color: colors.foreground }}>
+            {step === "thanks" ? text.thanks : showGoogleRedirect ? text.posted : text.thanks}
           </h1>
-          <p className="mt-2 text-[14px] leading-5 text-[#5f6368]">
-            {step === "thanks"
-              ? googleReviewLink
-                ? text.redirect
-                : text.ratingMeansALot
-              : text.thanksForSharing}
-          </p>
+          {step === "thanks" && showGoogleRedirect ? (
+            <p className="mt-2 text-[14px] leading-5" style={{ color: colors.muted }}>
+              {text.redirect}
+            </p>
+          ) : null}
+          <SocialLinks links={links} colors={colors} />
         </div>
       ) : (
         <>
-          <h1 className="mt-8 text-[22px] font-normal leading-7 text-[#202124]">
+          <h1 className="mt-8 text-[22px] font-normal leading-7" style={{ color: colors.foreground }}>
             {text.rateExperience}
           </h1>
 
@@ -315,20 +394,26 @@ export function ReviewGate({
                   onClick={() => pick(value)}
                   className="flex h-12 w-12 items-center justify-center rounded-full transition-transform active:scale-90 sm:h-14 sm:w-14"
                 >
-                  <StarIcon filled={filled} className="h-10 w-10 sm:h-11 sm:w-11" />
+                  <StarIcon
+                    filled={filled}
+                    className="h-10 w-10 sm:h-11 sm:w-11"
+                    filledColor={colors.star}
+                    emptyColor={colors.starEmpty}
+                  />
                 </button>
               );
             })}
           </div>
-          <p className="mt-1 h-5 text-center text-[13px] text-[#5f6368]">
+          <p className="mt-1 h-5 text-center text-[13px]" style={{ color: colors.muted }}>
             {shown ? text.stars[shown] : ""}
           </p>
+          <SocialLinks links={links} colors={colors} />
         </>
       )}
 
       {step === "form" ? (
         <form onSubmit={(event) => void submit(event)} className="mt-6 space-y-4">
-          <label className="block text-[13px] font-medium text-[#5f6368]">
+          <label className="block text-[13px] font-medium" style={{ color: colors.muted }}>
             {text.shareExperience}
             <textarea
               value={comment}
@@ -336,10 +421,15 @@ export function ReviewGate({
               required
               rows={4}
               placeholder={text.whatWasItLike}
-              className="mt-2 w-full resize-none rounded-lg border border-[#dadce0] bg-white px-3.5 py-3 text-[16px] text-[#202124] outline-none placeholder:text-[#80868b] focus:border-[#1a73e8] focus:shadow-[inset_0_0_0_1px_#1a73e8]"
+              className="mt-2 w-full resize-none rounded-lg border px-3.5 py-3 text-[16px] outline-none"
+              style={{
+                borderColor: colors.border,
+                background: colors.surface,
+                color: colors.foreground,
+              }}
             />
           </label>
-          <label className="block text-[13px] font-medium text-[#5f6368]">
+          <label className="block text-[13px] font-medium" style={{ color: colors.muted }}>
             {text.emailOrPhone} <span className="font-normal">{text.optional}</span>
             <input
               value={contact}
@@ -348,15 +438,25 @@ export function ReviewGate({
               inputMode="email"
               autoComplete="off"
               placeholder={text.optionalPlaceholder}
-              className="mt-2 w-full rounded-lg border border-[#dadce0] bg-white px-3.5 py-3 text-[16px] text-[#202124] outline-none placeholder:text-[#80868b] focus:border-[#1a73e8] focus:shadow-[inset_0_0_0_1px_#1a73e8]"
+              className="mt-2 w-full rounded-lg border px-3.5 py-3 text-[16px] outline-none"
+              style={{
+                borderColor: colors.border,
+                background: colors.surface,
+                color: colors.foreground,
+              }}
             />
           </label>
-          {error ? <p className="text-[13px] text-[#d93025]">{error}</p> : null}
+          {error ? (
+            <p className="text-[13px]" style={{ color: "#d93025" }}>
+              {error}
+            </p>
+          ) : null}
           <div className="flex justify-end pt-1">
             <button
               type="submit"
               disabled={busy}
-              className="rounded-full bg-[#1a73e8] px-6 py-2 text-[14px] font-medium text-white shadow-sm transition hover:bg-[#1557b0] hover:shadow disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full px-6 py-2 text-[14px] font-medium shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ background: colors.buttonBg, color: colors.buttonText }}
             >
               {busy ? text.posting : text.post}
             </button>
@@ -367,12 +467,50 @@ export function ReviewGate({
   );
 }
 
-function StarIcon({ filled, className }: { filled: boolean; className?: string }) {
+function SocialLinks({ links, colors }: { links: SocialLink[]; colors: BusinessTheme }) {
+  if (!links.length) return null;
+  return (
+    <nav
+      aria-label="Social links"
+      className="mt-8 flex flex-wrap justify-center gap-2"
+    >
+      {links.map((link) => (
+        <a
+          key={link.href + link.label}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-md border px-3 py-2 text-[13px] font-medium transition hover:opacity-90 active:scale-[0.98]"
+          style={{
+            borderColor: colors.border,
+            color: colors.accentText,
+            background: colors.surface,
+          }}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function StarIcon({
+  filled,
+  className,
+  filledColor,
+  emptyColor,
+}: {
+  filled: boolean;
+  className?: string;
+  filledColor: string;
+  emptyColor: string;
+}) {
   return (
     <svg
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className={`${className ?? ""} ${filled ? "fill-[#fbbc04]" : "fill-[#dadce0]"}`}
+      className={className ?? ""}
+      style={{ fill: filled ? filledColor : emptyColor }}
     >
       <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
     </svg>

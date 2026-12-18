@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { getBusiness } from "@/lib/businesses";
 import { addReview } from "@/lib/reviews-store";
 
 type NotifyBody = {
@@ -11,10 +12,6 @@ type NotifyBody = {
 
 export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.OWNER_EMAIL ?? "";
-  if (!to) {
-    return NextResponse.json({ error: "Missing OWNER_EMAIL" }, { status: 500 });
-  }
 
   let body: NotifyBody;
   try {
@@ -36,6 +33,12 @@ export async function POST(request: Request) {
   }
   if (!comment) {
     return NextResponse.json({ error: "Need a comment" }, { status: 400 });
+  }
+
+  const business = getBusiness(slug);
+  const to = business?.notifyEmail || process.env.OWNER_EMAIL || "";
+  if (!to) {
+    return NextResponse.json({ error: "Missing OWNER_EMAIL" }, { status: 500 });
   }
 
   await addReview({

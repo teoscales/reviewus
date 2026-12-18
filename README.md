@@ -2,7 +2,13 @@
 
 Google-style NFC review funnel for [reviewus.space](https://reviewus.space).
 
-Tap `/r/your-business` → 4–5 stars go to Google, 1–3 stay private.
+Configured businesses live under `/<slug>` (e.g. `/test`, `/hellfight`). Generic fallback: `/r/your-business`.
+
+## Add a business
+
+1. Add an entry in `src/lib/businesses.ts` (name, slug, tagline, logo, social links, theme, optional Google link / notify email).
+2. Put assets in `public/businesses/<slug>/`.
+3. Add `src/app/<slug>/page.tsx` that renders `<BusinessReviewPage slug="..." />` (same as `/test` and `/hellfight`).
 
 ```bash
 npm install
