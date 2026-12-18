@@ -139,10 +139,10 @@ export function AdminView() {
         </div>
 
         <h2 className="mt-10 text-[16px] font-medium">Všechna hodnocení</h2>
+        {error ? <p className="mt-2 text-[13px] text-[#f87171]">{error}</p> : null}
         {data.reviews.length === 0 ? (
           <p className="mt-3 text-[14px] text-[#a3a3a3]">Zatím žádná. Seznam se obnovuje živě.</p>
         ) : (
-          {error ? <p className="mt-2 text-[13px] text-[#f87171]">{error}</p> : null}
           <ul className="mt-4 space-y-3">
             {data.reviews.map((review) => (
               <li key={review.id} className="rounded-xl border border-[#2a2a2a] bg-[#121212] p-4">
